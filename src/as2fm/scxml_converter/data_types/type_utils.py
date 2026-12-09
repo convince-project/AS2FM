@@ -19,6 +19,7 @@ from typing import Any, Dict, List, MutableSequence, Optional, Tuple, Type
 from lxml.etree import _Element as XmlElement
 
 from as2fm.as2fm_common.array_type import ArrayInfo
+from as2fm.as2fm_common.common import cast_str_to_type
 from as2fm.as2fm_common.ecmascript_interpretation import parse_ecmascript_expr_to_type
 from as2fm.as2fm_common.logging import check_assertion
 
@@ -97,7 +98,7 @@ def convert_string_to_type(value: str, data_type: str, elem: XmlElement) -> Any:
         elem,
         f"Mismatched type: {value} evaluates to {interpreted_type} != {expected_type} (expected).",
     )
-    return interpreted_type(value)
+    return cast_str_to_type(value, expected_type)
 
 
 def get_type_string_from_type_and_dimensions(base_type: str, dimensions: List[Optional[int]]):
