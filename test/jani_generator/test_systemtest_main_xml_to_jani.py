@@ -456,7 +456,7 @@ def get_cases():
         | {
             "_case_name": "bt_ports_bool",
             "folder": "bt_ports_bool",
-            "property_name": "flag_published_true",
+            "property_name": "flag_published_false",
         },
         # -------------------------------------------------------------------------------------
         # Special Demos

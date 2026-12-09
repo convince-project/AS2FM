@@ -1,7 +1,7 @@
 {
     "properties": [
         {
-            "name": "flag_published_true",
+            "name": "flag_published_false",
             "expression": {
                 "op": "filter", "fun": "values",
                 "values": {"op": "Pmin", "exp": {
