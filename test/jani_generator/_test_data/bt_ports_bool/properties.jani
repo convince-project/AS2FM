@@ -1,0 +1,20 @@
+{
+    "properties": [
+        {
+            "name": "flag_published_false",
+            "expression": {
+                "op": "filter", "fun": "values",
+                "values": {"op": "Pmin", "exp": {
+                				"op": "F",
+                           		"exp": {
+                           			"left": {
+                                        "op": "¬",
+                                        "exp": "topic_flag_msg__ros_fields__data"
+                                    },
+                           			"op": "∧",
+                           			"right": "topic_flag_msg.valid"}}},
+                "states": {"op": "initial"}
+            }
+        }
+    ]
+}

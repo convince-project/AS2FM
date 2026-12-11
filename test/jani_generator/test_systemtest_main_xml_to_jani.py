@@ -451,6 +451,13 @@ def get_cases():
             "folder": "blackboard_test",
             "property_name": "tree_success",
         },
+        # Boolean ports in Behavior Trees
+        _default_case()
+        | {
+            "_case_name": "bt_ports_bool",
+            "folder": "bt_ports_bool",
+            "property_name": "flag_published_false",
+        },
         # -------------------------------------------------------------------------------------
         # Special Demos
         # Grid robot with blackboard.

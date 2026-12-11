@@ -115,6 +115,22 @@ def value_to_type(value: ValidPlainScxmlTypes) -> Type[ValidJaniTypes]:
         raise ValueError(f"Unsupported value type {type(value)} for {value}.")
 
 
+def cast_str_to_type(value: str, target_type: Type[ValidPlainScxmlTypes]) -> ValidPlainScxmlTypes:
+    """
+    Cast a string to a specified SCXML type.
+
+    :param value: The string value to cast.
+    :param target_type: The target type to cast to.
+    :return: The value cast to the target type.
+    """
+    if target_type is bool:
+        return string_as_bool(value)
+    if target_type in (int, float, str):
+        return target_type(value)
+    # MutableSequence is left out for now, as parsing from string requires ast (not used in common)
+    raise ValueError(f"Unsupported target type {target_type}.")
+
+
 def string_as_bool(value_str: str) -> bool:
     """
     Special case for boolean conversion for configuration parameters.
